@@ -1,0 +1,8 @@
+{
+  "name": "Dr. Micheal Bakare Portfolio",
+  "description": "A premium digital portfolio dedicated to Dr. Micheal Bakare: Composer • Conductor • Pianist • Scholar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

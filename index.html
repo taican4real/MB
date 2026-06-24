@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      window.addEventListener('error', function(e) {
+        if (e.message.indexOf('Script error') !== -1 || e.message.indexOf('WebSocket') !== -1) {
+          e.preventDefault();
+          e.stopPropagation();
+          return true; // suppress
+        }
+      });
+      window.onerror = function(msg) {
+        if (typeof msg === 'string' && (msg.indexOf('Script error') !== -1 || msg.indexOf('WebSocket') !== -1)) return true;
+      };
+      const origError = console.error;
+      console.error = function() {
+        if (arguments[0] && typeof arguments[0] === 'string' && (arguments[0].indexOf('Script error') !== -1 || arguments[0].indexOf('WebSocket') !== -1)) {
+          return;
+        }
+        origError.apply(console, arguments);
+      };
+    </script>
+    <script type="module" src="/src/main.tsx" crossorigin="anonymous"></script>
+  </body>
+</html>
+
