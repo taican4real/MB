@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { siteConfig } from "../siteConfig";
 import { 
@@ -200,8 +201,8 @@ export function Hero() {
             className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full"
           >
             {/* Studio Link */}
-            <button
-              onClick={() => scrollToSection("studio")}
+            <Link
+              to="/studio"
               className="group flex flex-col justify-between items-start text-left p-4 bg-[#111] border border-[#222] hover:border-[#C4A484]/50 transition-all duration-300 rounded-xs cursor-pointer h-32 select-none"
             >
               <div className="p-2 bg-[#1A1A1A] group-hover:bg-[#C4A484]/10 rounded-sm transition-colors text-[#C4A484]">
@@ -214,11 +215,11 @@ export function Hero() {
                   <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                 </div>
               </div>
-            </button>
+            </Link>
 
             {/* Library Link */}
-            <button
-              onClick={() => scrollToSection("store")}
+            <Link
+              to="/store"
               className="group flex flex-col justify-between items-start text-left p-4 bg-[#111] border border-[#222] hover:border-[#C4A484]/50 transition-all duration-300 rounded-xs cursor-pointer h-32 select-none"
             >
               <div className="p-2 bg-[#1A1A1A] group-hover:bg-[#C4A484]/10 rounded-sm transition-colors text-[#C4A484]">
@@ -231,11 +232,11 @@ export function Hero() {
                   <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                 </div>
               </div>
-            </button>
+            </Link>
 
             {/* Museum Link */}
-            <button
-              onClick={() => scrollToSection("museum")}
+            <Link
+              to="/museum"
               className="group flex flex-col justify-between items-start text-left p-4 bg-[#111] border border-[#222] hover:border-[#C4A484]/50 transition-all duration-300 rounded-xs cursor-pointer h-32 select-none"
             >
               <div className="p-2 bg-[#1A1A1A] group-hover:bg-[#C4A484]/10 rounded-sm transition-colors text-[#C4A484]">
@@ -248,7 +249,7 @@ export function Hero() {
                   <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                 </div>
               </div>
-            </button>
+            </Link>
           </motion.div>
 
         </div>
@@ -360,7 +361,7 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.5 }}
         className="absolute bottom-8 z-10 animate-bounce text-[#444] flex flex-col items-center gap-1 cursor-pointer select-none group"
-        onClick={() => scrollToSection("studio")}
+        onClick={() => scrollToSection("gateways")}
       >
         <span className="text-[8px] font-mono uppercase tracking-[0.2em] text-[#333] group-hover:text-[#C4A484] transition-colors">Scroll to Enter</span>
         <ChevronDown size={18} strokeWidth={1} className="group-hover:text-[#C4A484] transition-colors" />

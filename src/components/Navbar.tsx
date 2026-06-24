@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { NavLink, Link } from "react-router-dom";
 import { siteConfig } from "../siteConfig";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -13,13 +14,18 @@ export function Navbar() {
   });
 
   const links = [
-    { label: "Studio", href: "#studio" },
-    { label: "Research", href: "#research" },
-    { label: "Project", href: "#project" },
-    { label: "Schedule", href: "#schedule" },
-    { label: "Store", href: "#store" },
-    { label: "Timeline", href: "#timeline" },
-    { label: "Museum", href: "#museum" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Studio", href: "/studio" },
+    { label: "Research", href: "/research" },
+    { label: "Project", href: "/project" },
+    { label: "Schedule", href: "/schedule" },
+    { label: "Store", href: "/store" },
+    { label: "Timeline", href: "/timeline" },
+    { label: "Museum", href: "/museum" },
+    { label: "Gallery", href: "/gallery" },
+    { label: "Testimonials", href: "/testimonials" },
+    { label: "Contact", href: "/contact" },
   ];
 
   // Prevent scrolling when mobile menu is active
@@ -47,27 +53,31 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-8 flex items-center justify-between">
-          <div className="font-serif text-lg font-light tracking-wide text-[#E5E5E5]">
+          <Link to="/" className="font-serif text-lg font-light tracking-wide text-[#E5E5E5] hover:text-white transition-colors cursor-pointer select-none">
             M<span className="text-[#C4A484] italic">B</span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-6">
             {links.map((link) => (
-              <a
+              <NavLink
                 key={link.href}
-                href={link.href}
-                className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#888] hover:text-[#C4A484] transition-colors"
+                to={link.href}
+                className={({ isActive }) =>
+                  `text-[9px] uppercase tracking-[0.18em] font-sans transition-colors ${
+                    isActive ? "text-[#C4A484] font-bold" : "text-[#888] hover:text-[#C4A484]"
+                  }`
+                }
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
           </nav>
 
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="flex md:hidden p-1.5 text-[#888] hover:text-[#C4A484] transition-colors focus:outline-none cursor-pointer z-50"
+            className="flex xl:hidden p-1.5 text-[#888] hover:text-[#C4A484] transition-colors focus:outline-none cursor-pointer z-50"
             aria-label={isOpen ? "Close menu" : "Open menu"}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -83,24 +93,32 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 top-[60px] bg-[#0A0A0A]/98 backdrop-blur-lg z-40 md:hidden flex flex-col justify-center px-8 pb-20 border-t border-[#1a1a1a]"
+            className="fixed inset-0 top-[60px] bg-[#0A0A0A]/98 backdrop-blur-lg z-40 xl:hidden flex flex-col justify-center px-8 pb-20 border-t border-[#1a1a1a] overflow-y-auto"
           >
-            <nav className="flex flex-col gap-6 items-center text-center">
+            <nav className="flex flex-col gap-4 items-center text-center py-8">
               {links.map((link, idx) => (
-                <motion.a
+                <motion.div
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="text-sm uppercase tracking-[0.25em] font-sans text-[#aaa] hover:text-[#C4A484] active:text-[#C4A484] py-2 w-full border-b border-[#111] transition-all"
+                  transition={{ delay: idx * 0.03 }}
+                  className="w-full"
                 >
-                  {link.label}
-                </motion.a>
+                  <NavLink
+                    to={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={({ isActive }) =>
+                      `text-xs uppercase tracking-[0.22em] font-sans py-2 block w-full border-b border-[#111] transition-all ${
+                        isActive ? "text-[#C4A484] font-semibold" : "text-[#aaa] hover:text-[#C4A484]"
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                </motion.div>
               ))}
             </nav>
-            <div className="mt-12 text-center">
+            <div className="mt-6 text-center">
               <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#444]">
                 Dr. Micheal Bakare • Portfolio & Archive
               </span>
